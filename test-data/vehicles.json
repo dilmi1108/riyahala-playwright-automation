@@ -1,0 +1,10 @@
+{
+  "validCar": {
+    "category": "Cars",
+    "brand": "Toyota",
+    "model": "Aqua",
+    "year": "2018",
+    "price": "6500000",
+    "description": "Automation test ad"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "invalidCredentials": {
+    "wrongPassword": "WrongPassword123!",
+    "unregisteredEmail": "nonexistent.user.test@example.com",
+    "fallbackPassword": "Demo@1234"
+  },
+  "validation": {
+    "malformedEmail": "invalid-email",
+    "samplePassword": "ValidPassword123!"
+  },
+  "messages": {
+    "invalidEmail": "Enter a valid email address.",
+    "passwordRequired": "Password is required.",
+    "invalidPasswordError": "Invalid password.",
+    "userNotFoundError": "User not found."
+  },
+  "routes": {
+    "login": "/login",
+    "home": "/",
+    "protected": "/my-ads"
+  }
+}

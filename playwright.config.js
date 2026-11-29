@@ -7,7 +7,7 @@ module.exports = defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: [['html'], ['list']],
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL: process.env.BASE_URL || 'https://riyahala.netlify.app',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

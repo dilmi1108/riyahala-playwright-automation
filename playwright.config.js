@@ -1,6 +1,10 @@
 require('dotenv').config();
 const { defineConfig, devices } = require('@playwright/test');
 
+const hasTestCredentials = Boolean(
+  process.env.TEST_USER_EMAIL && process.env.TEST_USER_PASSWORD
+);
+
 module.exports = defineConfig({
   testDir: './tests',
   timeout: 30000,
@@ -12,18 +16,26 @@ module.exports = defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
-  projects: [
-    { name: 'setup', testMatch: /auth\.setup\.js/ },
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
-      dependencies: ['setup'],
-      testIgnore: /auth\/.*/,   // auth tests run logged-out
-    },
-    {
-      name: 'chromium-no-auth',
-      use: { ...devices['Desktop Chrome'] },
-      testMatch: /auth\/.*\.spec\.js|smoke\.spec\.js/,
-    },
-  ],
+  projects: hasTestCredentials
+    ? [
+        { name: 'setup', testMatch: /auth\.setup\.js/ },
+        {
+          name: 'chromium',
+          use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
+          dependencies: ['setup'],
+          testIgnore: /auth\/.*/, // auth tests run logged-out
+        },
+        {
+          name: 'chromium-no-auth',
+          use: { ...devices['Desktop Chrome'] },
+          testMatch: /auth\/.*\.spec\.js|smoke\.spec\.js/,
+        },
+      ]
+    : [
+        {
+          name: 'chromium-no-auth',
+          use: { ...devices['Desktop Chrome'] },
+          testMatch: /auth\/register\.spec\.js|smoke\.spec\.js/,
+        },
+      ],
 });

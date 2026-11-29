@@ -4,12 +4,6 @@ const usersData = require('../../test-data/users.json');
 const VALID_EMAIL = process.env.TEST_USER_EMAIL;
 const VALID_PASSWORD = process.env.TEST_USER_PASSWORD;
 
-if (!VALID_EMAIL || !VALID_PASSWORD) {
-  throw new Error(
-    'Missing TEST_USER_EMAIL or TEST_USER_PASSWORD environment variables. Configure .env before running login tests.'
-  );
-}
-
 /**
  * Verify header reflects an authenticated user session.
  * @param {import('../../pages/LoginPage').LoginPage} loginPage
@@ -30,6 +24,8 @@ async function assertUnauthenticated(loginPage) {
 }
 
 test.describe('Login Regression Suite', () => {
+  test.skip(!VALID_EMAIL || !VALID_PASSWORD, 'Login tests require test-user credentials.');
+
   test('TC_LOGIN_01 [P0][Positive] - valid credentials authenticate user and redirect to home', async ({
     page,
     loginPage,
